@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Function to fetch activities from API
   async function fetchActivities() {
     try {
-      const response = await fetch("/activities", { cache: "no-store" });
+      const response = await fetch("/activities");
       const activities = await response.json();
 
       // Clear loading message
@@ -132,9 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = await response.json();
 
       if (response.ok) {
-        signupForm.reset();
-        await fetchActivities();
-        showMessage(result.message, "success");
+        window.location.reload();
       } else {
         showMessage(result.detail || "An error occurred", "error");
       }
